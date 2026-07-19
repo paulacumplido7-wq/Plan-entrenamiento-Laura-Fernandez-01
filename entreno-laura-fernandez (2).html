@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programa de entrenamiento | Laura Fernandez | CUMPLIDOCONTIGO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,440;0,9..144,560;0,9..144,620;1,9..144,440&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --crema:#FFFDF7;
+    --beige:#EFE5D8;
+    --amarillo:#FFF3BF;
+    --rosa:#F7DDE2;
+    --texto:#4B4038;
+    --texto-suave:#8A7D71;
+    --blanco:#FFFFFF;
+    --linea: rgba(75,64,56,0.12);
+    --acento:#B5786F;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--crema);
+    color:var(--texto);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--rosa);}
+  .serif{font-family:'Fraunces', serif;}
+  .wrap{max-width:640px;margin:0 auto;padding:0 24px 100px;}
+
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .fade{animation:fadeUp .6s ease both;}
+
+  header{padding:64px 24px 0; text-align:center;}
+  .eyebrow{
+    font-size:11px; letter-spacing:0.28em; text-transform:uppercase;
+    color:var(--texto-suave); margin-bottom:14px;
+  }
+  .subtitle{font-style:italic; font-size:14px; color:var(--texto-suave); margin:0 0 22px;}
+  .clienta-nombre{
+    font-size:clamp(38px,9vw,58px); font-weight:560; margin:0 0 6px;
+    letter-spacing:-0.015em; line-height:1.02;
+  }
+  .linea-deco{width:44px; height:1px; background:var(--texto); opacity:0.35; margin:26px auto 34px;}
+
+  /* ---- ficha de partida ---- */
+  .ficha{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:0;
+    margin-bottom:44px;
+    border-top:1px solid var(--linea);
+    border-left:1px solid var(--linea);
+  }
+  .ficha-item{
+    padding:16px 10px;
+    text-align:center;
+    border-right:1px solid var(--linea);
+    border-bottom:1px solid var(--linea);
+  }
+  .ficha-item .label{font-size:9px; letter-spacing:0.1em; text-transform:uppercase; color:var(--texto-suave); margin-bottom:6px;}
+  .ficha-item .valor{font-family:'Fraunces', serif; font-size:14.5px; font-weight:560; line-height:1.25;}
+
+  .objetivo-linea{
+    text-align:center;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:18px;
+    line-height:1.5;
+    margin-bottom:50px;
+    padding:0 4px;
+  }
+
+  nav{
+    position:sticky; top:0; z-index:20;
+    background:rgba(255,253,247,0.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--linea);
+    display:flex; justify-content:center; gap:2px;
+    overflow-x:auto; scrollbar-width:none; padding:0 12px;
+  }
+  nav::-webkit-scrollbar{display:none;}
+  nav button{
+    flex:0 0 auto; background:none; border:none;
+    font-family:'Inter', sans-serif; font-size:12px; letter-spacing:0.01em; font-weight:600;
+    color:var(--texto-suave); padding:17px 12px; cursor:pointer;
+    border-bottom:2px solid transparent; white-space:nowrap;
+    transition:color .2s, border-color .2s;
+  }
+  nav button.active{color:var(--texto); border-color:var(--acento);}
+
+  section.page{display:none; padding-top:44px;}
+  section.page.active{display:block;}
+
+  .bloque-titulo-pagina{font-family:'Fraunces', serif; font-size:24px; text-align:center; margin:0 0 8px;}
+  .bloque-subtitulo-pagina{text-align:center; font-size:12.5px; color:var(--texto-suave); font-style:italic; margin-bottom:38px;}
+
+  /* ---- texto de fundamento ---- */
+  .parrafo{font-size:14px; line-height:1.75; color:var(--texto); margin-bottom:18px;}
+  .parrafo strong{color:var(--acento);}
+
+  .caja-info{background:var(--rosa); border-radius:16px; padding:18px 20px; margin-bottom:16px;}
+  .caja-info.amarilla{background:var(--amarillo);}
+  .caja-info.beige{background:var(--beige);}
+  .caja-info h4{margin:0 0 8px; font-size:13px; letter-spacing:0.02em;}
+  .caja-info p, .caja-info ul{margin:0; font-size:13px; line-height:1.65;}
+  .caja-info ul{padding-left:18px;}
+  .caja-info li{margin-bottom:5px;}
+
+  /* ---- tabla distribucion semanal ---- */
+  table.tabla-simple{width:100%; border-collapse:collapse; margin-bottom:22px; font-size:13.5px;}
+  table.tabla-simple th{
+    text-align:left; font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase;
+    padding:8px 8px; background:var(--beige); color:var(--texto-suave); font-weight:700;
+  }
+  table.tabla-simple td{padding:10px 8px; border-bottom:1px solid var(--linea);}
+  table.tabla-simple td:first-child{font-weight:700; width:40px;}
+
+  /* ---- dias / sesiones plegables ---- */
+  .dia-bloque{margin-bottom:8px;}
+  .dia-header{
+    display:flex; align-items:baseline; gap:16px; padding:26px 0 14px;
+    cursor:pointer; border-top:1px solid var(--linea);
+  }
+  .dia-num{
+    font-family:'Fraunces', serif; font-size:32px; font-weight:340;
+    color:var(--rosa); -webkit-text-stroke:1px var(--acento); line-height:1; min-width:48px;
+  }
+  .dia-titulo-txt{font-family:'Fraunces', serif; font-size:19px; font-weight:560; flex:1; line-height:1.3;}
+  .dia-titulo-txt small{display:block; font-size:11.5px; font-weight:400; font-style:italic; color:var(--texto-suave); margin-top:3px;}
+  .dia-chevron{font-size:15px; color:var(--texto-suave); transition:transform .25s ease; align-self:center;}
+  .dia-bloque.open .dia-chevron{transform:rotate(180deg);}
+  .dia-cuerpo{max-height:0; overflow:hidden; transition:max-height .5s ease;}
+  .dia-bloque.open .dia-cuerpo{max-height:6000px;}
+  .dia-cuerpo-inner{padding:6px 0 30px 64px;}
+
+  .subbloque-titulo{
+    font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--acento); margin:20px 0 8px;
+  }
+  .subbloque-titulo:first-child{margin-top:0;}
+
+  table.tabla-ejercicios{width:100%; border-collapse:collapse; font-size:13px; margin-bottom:10px;}
+  table.tabla-ejercicios th{
+    text-align:left; font-size:9.5px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--texto-suave); padding:6px 4px; border-bottom:1px solid var(--linea); font-weight:700;
+  }
+  table.tabla-ejercicios td{padding:9px 4px; border-bottom:1px solid var(--linea); vertical-align:top;}
+  table.tabla-ejercicios td:first-child{font-weight:600; width:38%;}
+  table.tabla-ejercicios td:not(:first-child){text-align:center; white-space:nowrap; font-size:12.5px; color:var(--texto-suave);}
+
+  .nota-prep{
+    margin-top:10px; font-size:12.5px; font-style:italic;
+    background:var(--crema); border-radius:10px; padding:10px 12px; line-height:1.55;
+    border:1px solid var(--linea);
+  }
+  .lista-indicaciones{font-size:12.5px; line-height:1.7; color:var(--texto-suave); margin:8px 0 4px; padding-left:16px;}
+  .lista-indicaciones li{margin-bottom:3px;}
+
+  /* ---- claves / listas numeradas ---- */
+  .clave-item{
+    display:flex; gap:16px; align-items:baseline; padding:16px 0;
+    border-top:1px solid var(--linea); font-size:13.5px; line-height:1.55;
+  }
+  .clave-item:last-child{border-bottom:1px solid var(--linea);}
+  .clave-item .num{font-family:'Fraunces', serif; font-size:14px; color:var(--acento); min-width:20px;}
+
+  .semana-card{
+    border-radius:14px; padding:16px 18px; margin-bottom:12px; background:var(--blanco);
+    border:1px solid var(--linea);
+  }
+  .semana-card .semana-tag{
+    font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:var(--acento); font-weight:700; margin-bottom:6px;
+  }
+  .semana-card .semana-titulo{font-family:'Fraunces', serif; font-size:16px; margin:0 0 8px;}
+  .semana-card ul{margin:0; padding-left:16px; font-size:13px; line-height:1.65; color:var(--texto);}
+  .semana-card li{margin-bottom:4px;}
+
+  .mensaje-final{
+    margin-top:36px; font-family:'Fraunces', serif; font-style:italic; font-size:15.5px;
+    line-height:1.65; text-align:center; color:var(--texto); padding:0 8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow fade">CUMPLIDOCONTIGO</div>
+    <p class="subtitle fade" style="animation-delay:.05s">Programa de entrenamiento personalizado</p>
+    <h1 class="clienta-nombre serif fade" style="animation-delay:.1s">Laura<br>Fernandez</h1>
+    <div class="linea-deco fade" style="animation-delay:.15s"></div>
+
+    <div class="ficha fade" style="animation-delay:.2s">
+      <div class="ficha-item"><div class="label">Edad</div><div class="valor">23 años</div></div>
+      <div class="ficha-item"><div class="label">Altura / peso</div><div class="valor">160 cm · 64 kg</div></div>
+      <div class="ficha-item"><div class="label">Experiencia</div><div class="valor">3 años previos</div></div>
+      <div class="ficha-item"><div class="label">Fuerza / semana</div><div class="valor">4 sesiones</div></div>
+      <div class="ficha-item"><div class="label">Cardio / semana</div><div class="valor">1 sesión</div></div>
+      <div class="ficha-item"><div class="label">Duración</div><div class="valor">50 min / sesión</div></div>
+    </div>
+
+    <p class="objetivo-linea fade" style="animation-delay:.25s">"Pérdida de grasa preservando y recuperando masa muscular, adaptado a tus turnos rotativos."</p>
+  </header>
+
+  <nav id="nav">
+    <button data-page="inicio" class="active">Inicio</button>
+    <button data-page="semana">Tu semana</button>
+    <button data-page="sesiones">Sesiones</button>
+    <button data-page="progresion">Progresión</button>
+    <button data-page="ajustes">Turnos y ciclo</button>
+  </nav>
+
+  <!-- ============ INICIO ============ -->
+  <section id="page-inicio" class="page active">
+    <p class="parrafo">La estructura elegida permite entrenar cada grupo muscular <strong>dos veces por semana</strong> y repartir el volumen sin alargar demasiado las sesiones. Repartir el trabajo facilita mantener la calidad de las series y recuperarte mejor entre sesiones.</p>
+    <p class="parrafo">No vamos a empezar con el volumen máximo porque llevas un año sin entrenar. Las dos primeras semanas servirán para recuperar técnica y tolerancia, reduciendo agujetas y fatiga. Después progresarás hasta unas <strong>8-12 series directas semanales</strong> por grupo principal — una dosis eficaz y recuperable estando en déficit.</p>
+
+    <div class="caja-info">
+      <h4>Volumen semanal aproximado por grupo muscular</h4>
+      <ul>
+        <li>Cuádriceps: 11-12 series</li>
+        <li>Glúteos: 10-13 series</li>
+        <li>Isquiosurales: 8-9 series</li>
+        <li>Espalda: 10 series</li>
+        <li>Pecho: 6 series</li>
+        <li>Deltoides: 6-8 series</li>
+        <li>Bíceps y tríceps: 4 series directas + trabajo indirecto</li>
+        <li>Gemelos: 4 series</li>
+      </ul>
+    </div>
+
+    <p class="parrafo" style="margin-top:24px;">Este volumen está por encima de la dosis mínima y por debajo de niveles que probablemente generarían más fatiga que beneficio mientras vuelves a entrenar en déficit.</p>
+  </section>
+
+  <!-- ============ TU SEMANA ============ -->
+  <section id="page-semana" class="page">
+    <h2 class="bloque-titulo-pagina serif">Tu semana</h2>
+    <p class="bloque-subtitulo-pagina">No tiene que coincidir con lunes-domingo: sigue este orden</p>
+
+    <table class="tabla-simple">
+      <tr><th>Orden</th><th>Sesión</th></tr>
+      <tr><td>1</td><td>Tren inferior A</td></tr>
+      <tr><td>2</td><td>Tren superior A</td></tr>
+      <tr><td>3</td><td>Descanso</td></tr>
+      <tr><td>4</td><td>Tren inferior B</td></tr>
+      <tr><td>5</td><td>Tren superior B</td></tr>
+      <tr><td>6</td><td>Cardio</td></tr>
+      <tr><td>7</td><td>Descanso</td></tr>
+    </table>
+
+    <div class="caja-info beige">
+      <h4>Reglas de colocación</h4>
+      <ul>
+        <li>Deja aproximadamente 48 horas entre las dos sesiones de tren inferior.</li>
+        <li>No acumules más de tres días consecutivos de entrenamiento.</li>
+        <li>Sitúa el cardio después de una sesión de tren superior o en un día independiente.</li>
+        <li>Después de un turno nocturno, prioriza primero el sueño.</li>
+        <li>Si has dormido menos de seis horas y tienes fatiga elevada, desplaza la fuerza al día siguiente.</li>
+        <li>No intentes recuperar dos entrenamientos perdidos en un mismo día.</li>
+        <li>Si pierdes una sesión, continúa con el orden establecido; no reinicies la semana.</li>
+      </ul>
+    </div>
+
+    <div class="caja-info amarilla" style="margin-top:20px;">
+      <h4>Calentamiento de cada sesión de fuerza (5-6 min)</h4>
+      <ul>
+        <li>Bicicleta, cinta o elíptica suave: 3 minutos.</li>
+        <li>Movilidad dinámica de las articulaciones implicadas: 1 minuto.</li>
+        <li>Primer ejercicio: una serie de 10 repeticiones con ≈ mitad de carga, y una serie de 5 con carga intermedia.</li>
+        <li>En el segundo ejercicio principal, una serie de aproximación si la necesitas.</li>
+      </ul>
+      <p style="margin-top:8px; font-style:italic;">Las series de calentamiento no cuentan como series efectivas y nunca se hacen cerca del fallo.</p>
+    </div>
+  </section>
+
+  <!-- ============ SESIONES ============ -->
+  <section id="page-sesiones" class="page">
+    <h2 class="bloque-titulo-pagina serif">Sesiones</h2>
+    <p class="bloque-subtitulo-pagina">Toca cada sesión para ver el detalle completo</p>
+    <div id="sesiones-contenedor"></div>
+  </section>
+
+  <!-- ============ PROGRESION ============ -->
+  <section id="page-progresion" class="page">
+    <h2 class="bloque-titulo-pagina serif">Escala de esfuerzo y progresión</h2>
+
+    <div class="caja-info">
+      <h4>Repeticiones en reserva (RIR)</h4>
+      <ul>
+        <li><strong>RIR 4:</strong> podrías hacer cuatro repeticiones más.</li>
+        <li><strong>RIR 3:</strong> podrías hacer tres más.</li>
+        <li><strong>RIR 2:</strong> podrías hacer dos más.</li>
+        <li><strong>RIR 1:</strong> podrías hacer una más.</li>
+        <li><strong>RIR 0:</strong> fallo muscular; no puedes completar otra repetición correctamente.</li>
+      </ul>
+      <p style="margin-top:8px;">La mayoría de las series se harán con <strong>2-3 RIR</strong>. No hace falta llegar al fallo para ganar fuerza o hipertrofia.</p>
+    </div>
+
+    <div class="caja-info beige" style="margin-top:14px;">
+      <h4>Descansos entre series</h4>
+      <ul>
+        <li>Ejercicios principales: 120 segundos.</li>
+        <li>Ejercicios secundarios: 75-90 segundos.</li>
+        <li>Aislamientos: 60-75 segundos.</li>
+        <li>Entre ejercicios: el tiempo necesario para preparar la máquina o el material.</li>
+      </ul>
+    </div>
+
+    <h3 class="serif" style="font-size:18px; margin:36px 0 18px; text-align:center;">Progresión durante 8 semanas</h3>
+
+    <div class="semana-card">
+      <div class="semana-tag">Semana 1</div>
+      <p class="semana-titulo">Readaptación</p>
+      <ul>
+        <li>Solo 2 series de cada ejercicio, aunque la tabla indique 3.</li>
+        <li>Todas las series con 4 RIR.</li>
+        <li>Cargas conservadoras, prioridad total a la técnica.</li>
+        <li>No buscar agujetas ni repetir ejercicios adicionales.</li>
+      </ul>
+    </div>
+    <div class="semana-card">
+      <div class="semana-tag">Semana 2</div>
+      <p class="semana-titulo">Readaptación</p>
+      <ul>
+        <li>Dos series por ejercicio, terminando con 3 RIR.</li>
+        <li>Aumenta ligeramente la carga solo si la técnica fue estable.</li>
+        <li>No llegar al fallo.</li>
+      </ul>
+    </div>
+    <div class="semana-card">
+      <div class="semana-tag">Semanas 3 y 4</div>
+      <p class="semana-titulo">Volumen completo</p>
+      <ul>
+        <li>Todas las series indicadas en las tablas.</li>
+        <li>Trabajar principalmente con 3 RIR.</li>
+        <li>Empezar a registrar cargas y repeticiones.</li>
+      </ul>
+    </div>
+    <div class="semana-card">
+      <div class="semana-tag">Semanas 5 a 7</div>
+      <p class="semana-titulo">Progresión productiva</p>
+      <ul>
+        <li>Compuestos: terminar con 2 RIR. Aislamientos: última serie con 1-2 RIR.</li>
+        <li>No llevar al fallo prensa, hack squat, peso muerto rumano, zancadas ni sentadilla búlgara.</li>
+        <li>Intenta mejorar una repetición o un poco de peso cada semana.</li>
+      </ul>
+    </div>
+    <div class="semana-card">
+      <div class="semana-tag">Semana 8</div>
+      <p class="semana-titulo">Descarga</p>
+      <ul>
+        <li>Aproximadamente la mitad de las series (3→2, 2→1).</li>
+        <li>Mantener 4 RIR, sin buscar récords.</li>
+        <li>Cardio suave. Después, iniciar otro bloque de progresión.</li>
+      </ul>
+    </div>
+
+    <div class="caja-info amarilla" style="margin-top:20px;">
+      <h4>Sistema de doble progresión (ejemplo: prensa 3×8-10)</h4>
+      <p>Elige una carga con la que llegues al menos a 8 repeticiones manteniendo el RIR programado. Ve subiendo repeticiones sesión a sesión (ej. 9-9-8 → 10-9-9 → 10-10-10). Cuando completes el máximo del rango en todas las series con técnica estable, sube la carga y vuelve a la parte baja del rango.</p>
+      <p style="margin-top:8px;"><strong>Incrementos:</strong> tren inferior ≈2,5-5%; tren superior, el mínimo disponible (1-2,5 kg); en aislamientos, sube antes repeticiones que peso.</p>
+    </div>
+  </section>
+
+  <!-- ============ TURNOS Y CICLO ============ -->
+  <section id="page-ajustes" class="page">
+    <h2 class="bloque-titulo-pagina serif">Turnos y ciclo</h2>
+
+    <div class="caja-info">
+      <h4>Turno de mañana</h4>
+      <p>Entrena después del trabajo, o varias horas antes si te despiertas descansada. Evita entrenar justo al levantarte si has dormido poco.</p>
+    </div>
+    <div class="caja-info beige" style="margin-top:12px;">
+      <h4>Turno de tarde</h4>
+      <p>Probablemente tu mejor momento para entrenar, antes de entrar al trabajo. Deja un margen de 60-120 minutos tras una comida grande.</p>
+    </div>
+    <div class="caja-info amarilla" style="margin-top:12px;">
+      <h4>Turno de noche</h4>
+      <p>Entrena después de despertarte y antes de empezar el turno. Evita una sesión dura justo al terminar la noche; después de un turno nocturno, come, duerme y entrena más tarde solo si estás recuperada.</p>
+    </div>
+
+    <h3 class="serif" style="font-size:18px; margin:36px 0 16px; text-align:center;">Según tu ciclo</h3>
+    <p class="parrafo" style="text-align:center; font-style:italic;">No programamos semanas más fuertes o más suaves por defecto — solo ajustamos según tus síntomas.</p>
+
+    <div class="clave-item"><span class="num">·</span><span><strong>Síntomas leves:</strong> entrena con normalidad, manteniendo cargas y series.</span></div>
+    <div class="clave-item"><span class="num">·</span><span><strong>Síntomas moderados:</strong> mantén los ejercicios, reduce la carga un 5-10% y trabaja con un RIR adicional.</span></div>
+    <div class="clave-item"><span class="num">·</span><span><strong>Síntomas intensos:</strong> reduce una serie por ejercicio, sustituye ejercicios libres por máquinas, y haz cardio suave o descansa si el dolor o la fatiga lo piden.</span></div>
+
+    <p class="parrafo" style="margin-top:20px;">Solo modificaremos el programa si aparece un patrón repetido durante varios ciclos. Merece la pena registrar día del ciclo, dolor, hambre, energía, sueño, rendimiento y esfuerzo percibido.</p>
+  </section>
+
+</div>
+
+<script>
+/* ============================================================
+   NAVEGACIÓN
+   ============================================================ */
+document.querySelectorAll('nav button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('section.page').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('page-'+btn.dataset.page).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+/* ============================================================
+   DATOS DE LAS SESIONES
+   ============================================================ */
+const SESIONES = [
+  {
+    titulo:"Tren inferior A",
+    subtitulo:"Cuádriceps, glúteos e isquiosurales",
+    bloques:[
+      { titulo:null, cols:["Ejercicio","Series","Reps","RIR","Descanso"], filas:[
+        ["Prensa inclinada","3","8-10","2-3","120 s"],
+        ["Peso muerto rumano con barra o mancuernas","3","8-10","2-3","120 s"],
+        ["Hip thrust en máquina o barra","2","10-12","2","90 s"],
+        ["Curl femoral sentado","2","10-15","2","75-90 s"],
+        ["Zancada inversa con mancuernas","2","10-12 / pierna","2-3","90 s"],
+        ["Gemelo en máquina","2","12-15","2","60-75 s"]
+      ]}
+    ],
+    indicaciones:[
+      "<strong>Prensa</strong> — pies a la anchura de las caderas; baja hasta donde mantengas pelvis y espalda estables; no bloquees agresivamente las rodillas; empuja con toda la planta del pie.",
+      "<strong>Peso muerto rumano</strong> — rodillas ligeramente flexionadas; lleva la cadera hacia atrás; mantén la carga cerca de las piernas; detén el recorrido cuando empieces a perder la posición lumbar.",
+      "<strong>Zancada inversa</strong> — empieza sin mucha carga; da el paso hacia atrás para reducir la inestabilidad; puede sustituirse por split squat asistido si pierdes el equilibrio."
+    ]
+  },
+  {
+    titulo:"Tren superior A",
+    subtitulo:"Espalda, pecho, hombros y brazos",
+    bloques:[
+      { titulo:"Bloque A — alternar ambos ejercicios", cols:["Ejercicio","Series","Reps","RIR"], filas:[
+        ["Jalón al pecho con agarre neutro","3","8-12","2"],
+        ["Press de pecho en máquina","3","8-12","2"]
+      ]},
+      { titulo:"Bloque B", cols:["Ejercicio","Series","Reps","RIR"], filas:[
+        ["Remo sentado en polea","2","10-12","2"],
+        ["Press de hombro en máquina","2","8-12","2-3"]
+      ]},
+      { titulo:"Bloque C — serie alterna (no sin descanso)", cols:["Ejercicio","Series","Reps","RIR"], filas:[
+        ["Elevación lateral con mancuerna o polea","2","12-20","1-2"],
+        ["Curl de bíceps en polea","2","10-15","1-2"],
+        ["Extensión de tríceps con cuerda","2","10-15","1-2"]
+      ]}
+    ],
+    indicaciones:[
+      "Bloque A: descansa ≈45 segundos al cambiar de ejercicio y 75-90 segundos al terminar la pareja completa. Cada músculo recibe ≈2 minutos antes de volver a trabajar.",
+      "Bloque C: elevación lateral → descanso 30-45 s → curl → descanso 30-45 s → tríceps → descanso 60 s → repetir."
+    ]
+  },
+  {
+    titulo:"Tren inferior B",
+    subtitulo:"Glúteos, cuádriceps e isquiosurales",
+    bloques:[
+      { titulo:null, cols:["Ejercicio","Series","Reps","RIR","Descanso"], filas:[
+        ["Hip thrust en máquina o barra","3","8-10","2","120 s"],
+        ["Hack squat o prensa inclinada","3","10-12","2-3","120 s"],
+        ["Curl femoral tumbado o sentado","3","10-15","2","75-90 s"],
+        ["Sentadilla búlgara asistida","2","8-12 / pierna","2-3","90 s"],
+        ["Extensión de cuádriceps","2","12-15","1-2","60-75 s"],
+        ["Gemelo en máquina","2","12-15","2","60-75 s"]
+      ]}
+    ],
+    indicaciones:[
+      "<strong>Alternativas</strong> — Hip thrust → puente de glúteo en máquina · Hack squat → prensa inclinada · Sentadilla búlgara → zancada estática o step-up · Curl tumbado → curl sentado · Extensión de cuádriceps → sentadilla en multipower con talones elevados.",
+      "La sentadilla búlgara puede sujetarse a un soporte — el objetivo es estimular la pierna, no superar un reto de equilibrio."
+    ]
+  },
+  {
+    titulo:"Tren superior B",
+    subtitulo:"Espalda, pecho, deltoides y brazos",
+    bloques:[
+      { titulo:"Bloque A", cols:["Ejercicio","Series","Reps","RIR"], filas:[
+        ["Remo con pecho apoyado","3","8-12","2"],
+        ["Press inclinado con mancuernas o máquina","3","8-12","2"]
+      ]},
+      { titulo:"Bloque B", cols:["Ejercicio","Series","Reps","RIR"], filas:[
+        ["Jalón con agarre medio o supino","2","10-12","2"],
+        ["Apertura inversa en máquina","2","12-15","1-2"]
+      ]},
+      { titulo:"Bloque C — serie alterna", cols:["Ejercicio","Series","Reps","RIR"], filas:[
+        ["Elevación lateral en polea o máquina","2","12-20","1-2"],
+        ["Curl de bíceps con mancuerna","2","10-15","1-2"],
+        ["Extensión de tríceps sobre la cabeza con cuerda","2","10-15","1-2"]
+      ]}
+    ],
+    indicaciones:[
+      "Usa el mismo sistema de alternancia y descanso que en Tren superior A."
+    ]
+  },
+  {
+    titulo:"Cardio",
+    subtitulo:"50 minutos — bicicleta, elíptica o caminata inclinada",
+    bloques:[
+      { titulo:"Sesión tipo", cols:["Tiempo","Trabajo"], filas:[
+        ["Min 0-5","Calentamiento muy suave"],
+        ["Min 5-10","Aumentar hasta intensidad moderada"],
+        ["Min 10-45","Ritmo continuo moderado"],
+        ["Min 45-50","Vuelta a la calma"]
+      ]}
+    ],
+    indicaciones:[
+      "<strong>Intensidad:</strong> RPE 5-6/10. Respiración claramente más profunda; puedes hablar en frases breves, pero no cantar ni mantener una conversación larga con comodidad.",
+      "<strong>Semanas 1-2:</strong> RPE 4-5, resistencia moderada-baja — objetivo, completar los 50 min sin agotamiento.",
+      "<strong>Semanas 3-4:</strong> RPE 5, sube ligeramente resistencia o inclinación.",
+      "<strong>Semanas 5-7:</strong> RPE 5-6, mantén el bloque continuo sin convertirlo en una prueba máxima.",
+      "<strong>Semana 8:</strong> RPE 4, sesión regenerativa.",
+      "No uses las calorías de la máquina para decidir cuánto comer."
+    ]
+  }
+];
+
+const contSesiones = document.getElementById('sesiones-contenedor');
+SESIONES.forEach((s,i)=>{
+  const bloque = document.createElement('div');
+  bloque.className = 'dia-bloque' + (i===0 ? ' open':'');
+
+  const header = document.createElement('div');
+  header.className = 'dia-header';
+  header.innerHTML = `<span class="dia-num">${String(i+1).padStart(2,'0')}</span>
+    <span class="dia-titulo-txt">${s.titulo}<small>${s.subtitulo}</small></span>
+    <span class="dia-chevron">⌄</span>`;
+  header.addEventListener('click', ()=> bloque.classList.toggle('open'));
+
+  const cuerpo = document.createElement('div');
+  cuerpo.className = 'dia-cuerpo';
+  const inner = document.createElement('div');
+  inner.className = 'dia-cuerpo-inner';
+
+  let html = '';
+  s.bloques.forEach(b=>{
+    if(b.titulo){ html += `<div class="subbloque-titulo">${b.titulo}</div>`; }
+    html += `<table class="tabla-ejercicios"><tr>`;
+    b.cols.forEach(c=> html += `<th>${c}</th>`);
+    html += `</tr>`;
+    b.filas.forEach(fila=>{
+      html += `<tr>`;
+      fila.forEach(v=> html += `<td>${v}</td>`);
+      html += `</tr>`;
+    });
+    html += `</table>`;
+  });
+  if(s.indicaciones && s.indicaciones.length){
+    html += `<ul class="lista-indicaciones">`;
+    s.indicaciones.forEach(ind=> html += `<li>${ind}</li>`);
+    html += `</ul>`;
+  }
+  inner.innerHTML = html;
+
+  cuerpo.appendChild(inner);
+  bloque.appendChild(header);
+  bloque.appendChild(cuerpo);
+  contSesiones.appendChild(bloque);
+});
+
+/* Indicadores de éxito eliminados junto con la pestaña Seguimiento */
+
+</script>
+</body>
+</html>
